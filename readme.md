@@ -4,7 +4,7 @@
 ## Introduction
 This is the official PyTorch implementation for the paper 
 ["Hierarchical Learning-based Graph Partition for Large-scale Vehicle Routing Problems"](https://arxiv.org/pdf/2502.08340),
-as well as its extended version ["Multi-level Graph Partition via Hierarchical Learning for Large-scale Vehicle Routing Problems"]().
+as well as its extended version ["Multi-level Graph Partition via Hierarchical Learning for Large-scale Vehicle Routing Problems"](https://link.springer.com/article/10.1007/s10458-026-09755-7).
 The paper presents the HLGP framework, a new divide-and-conquer approach that combines global and local partition policies in graph partitioning tasks for subsequent node permutation. 
 This method enables the scaling of neural solvers for the vehicle routing problem to handle over 10,000 nodes efficiently.
 ## Dependencies
