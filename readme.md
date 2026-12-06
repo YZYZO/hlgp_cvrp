@@ -16,6 +16,23 @@ pip install torch==1.11.0+cu113 --index-url https://download.pytorch.org/whl/cu1
 pip install -r requirements.txt
 ```
 
+On Windows with Anaconda installed at `D:\anaconda3`, the reproducible setup is:
+```
+D:\anaconda3\Scripts\conda.exe env create -f environment.yml
+powershell -ExecutionPolicy Bypass -File insertion\build_windows.ps1
+D:\anaconda3\envs\hlgp_env\python.exe -m unittest tests.test_reproduction_smoke -v
+```
+
+Run one 1,000-node smoke instance on Windows:
+```
+powershell -ExecutionPolicy Bypass -File eval_hlgp_rl_windows.ps1
+powershell -ExecutionPolicy Bypass -File eval_hlgp_sl_windows.ps1
+```
+
+The Windows scripts default to one instance and one beam to fit a 6 GB GPU. Set
+`-ValsetSize 100 -EvalRevisionIters 5` for the complete test set, and use
+`-BeamSize 16` for the paper's SL setting when GPU memory permits.
+
 ## Training
 
 **RL-driven HLGP**

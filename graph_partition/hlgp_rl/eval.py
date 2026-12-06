@@ -11,7 +11,6 @@ import time
 import random
 import math
 import pickle
-import pickle5
 
 import torch.nn.functional as F
 
@@ -286,11 +285,9 @@ def load_model(model, path, epoch, device, model_type=''):
 
 
 def load_dataset(dataset_path, valset_size, device):
+    """加载指定数量的 CVRP 实例，并将坐标、需求和容量转换到目标设备。"""
     with open(dataset_path, 'rb') as f:
-        try:
-            data = pickle.load(f)
-        except:
-            data = pickle5.load(f)
+        data = pickle.load(f)
     data = data[:valset_size]
 
     depot_coord, node_coord, node_demand = [], [], []

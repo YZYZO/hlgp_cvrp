@@ -1,0 +1,18 @@
+name: hlgp_env
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+      # 使用论文代码指定的 CUDA 11.3 版本。
+      - --extra-index-url https://download.pytorch.org/whl/cu113
+      - torch==1.11.0+cu113
+      - numpy==1.23.5
+      - scipy
+      - tqdm
+      - matplotlib
+      - tensorboardX
+      - entmax
+      - pytz==2024.1
